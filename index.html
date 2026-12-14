@@ -1,1 +1,36 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metas Tracy</title>
+<meta name="theme-color" content="#0e1726">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Metas">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0e1726;color:#fff;font:16px system-ui,sans-serif;overflow:hidden}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+  iframe{display:block;width:100%;height:100%;border:0;background:#0e1726}
+  #carga{position:fixed;inset:0;display:grid;place-items:center;text-align:center;transition:opacity .4s}
+  #carga img{width:96px;height:96px;border-radius:22px}
+  #carga p{color:#a9b8cf;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="carga"><div><img src="icon-192.png" alt=""><p>Cargando tus metas…</p></div></div>
+<iframe id="app" title="Metas Tracy" allow="clipboard-write"></iframe>
+<script>
+  // Pega aquí el enlace /exec de tu aplicación web de Apps Script:
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbwTNs49e2OPQ6uv6dWrBXwpx2YwSnIUp1r7pdAQanz84ZT3gSDt-przjGCzHQOCJwlwKQ/exec';
+  const f = document.getElementById('app');
+  f.addEventListener('load', () => { const c = document.getElementById('carga'); c.style.opacity = 0; setTimeout(() => c.remove(), 400); });
+  f.src = APP_URL;
+</script>
+</body>
+</html>
