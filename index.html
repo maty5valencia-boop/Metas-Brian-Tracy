@@ -30,6 +30,23 @@
   const APP_URL = 'https://script.google.com/macros/s/AKfycbwTNs49e2OPQ6uv6dWrBXwpx2YwSnIUp1r7pdAQanz84ZT3gSDt-przjGCzHQOCJwlwKQ/exec';
   const f = document.getElementById('app');
   f.addEventListener('load', () => { const c = document.getElementById('carga'); c.style.opacity = 0; setTimeout(() => c.remove(), 400); });
+  // Recordar el PIN en este dispositivo (en iPhone el recuadro de Google no puede guardarlo)
+  const PIN_KEY = 'mt-pin';
+  window.addEventListener('message', (e) => {
+    let host = '';
+    try { host = new URL(e.origin).hostname; } catch (_) { return; }
+    if (!host.endsWith('.googleusercontent.com')) return;
+    const d = e.data || {};
+    if (d.mt === 'ready') {
+      let pin = '';
+      try { pin = localStorage.getItem(PIN_KEY) || ''; } catch (_) {}
+      e.source.postMessage({ mt: 'pin', pin }, e.origin);
+    } else if (d.mt === 'save') {
+      try { localStorage.setItem(PIN_KEY, String(d.pin || '')); } catch (_) {}
+    } else if (d.mt === 'clear') {
+      try { localStorage.removeItem(PIN_KEY); } catch (_) {}
+    }
+  });
   f.src = APP_URL;
 </script>
 </body>
